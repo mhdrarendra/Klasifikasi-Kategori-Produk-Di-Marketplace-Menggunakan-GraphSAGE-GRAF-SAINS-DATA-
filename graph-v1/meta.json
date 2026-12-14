@@ -1,0 +1,111 @@
+{
+  "data_path": "products_clean.csv",
+  "label_level": "category_id",
+  "min_per_class": 50,
+  "embed_backend": "indobert",
+  "embed_model": "indobenchmark/indobert-base-p1",
+  "x_dim": 770,
+  "emb_dim": 768,
+  "numeric_features": [
+    "log_price",
+    "rating"
+  ],
+  "x_standardized": true,
+  "sim_threshold": null,
+  "sim_threshold_auto": 0.55,
+  "knn_k": 10,
+  "knn_k_list": [
+    5,
+    10,
+    20
+  ],
+  "shop_k": 10,
+  "seed": 42,
+  "splits": [
+    "random",
+    "shop"
+  ],
+  "main_variant": "both_k10",
+  "classes": [
+    "makanan-minuman",
+    "mainan-hobi",
+    "ibu-bayi",
+    "elektronik",
+    "kecantikan",
+    "olahraga",
+    "otomotif",
+    "handphone-tablet",
+    "komputer-laptop",
+    "kesehatan",
+    "dapur",
+    "rumah-tangga",
+    "fashion-wanita",
+    "fashion-pria",
+    "perawatan-hewan"
+  ],
+  "variant_stats": [
+    {
+      "variant": "shop",
+      "edges": 11990.0,
+      "avg_deg": 2.55,
+      "max_deg": 25.0,
+      "isolated_%": 44.7,
+      "homophily_train_%": 90.7,
+      "train-test_shop_%": 0.0
+    },
+    {
+      "variant": "title_k5",
+      "edges": 35546.0,
+      "avg_deg": 7.56,
+      "max_deg": 34.0,
+      "isolated_%": 0.0,
+      "homophily_train_%": 93.5,
+      "train-test_shop_%": 21.6
+    },
+    {
+      "variant": "both_k5",
+      "edges": 47536.0,
+      "avg_deg": 10.11,
+      "max_deg": 41.0,
+      "isolated_%": 0.0,
+      "homophily_train_%": 92.9,
+      "train-test_shop_%": 16.2
+    },
+    {
+      "variant": "title_k10",
+      "edges": 69798.0,
+      "avg_deg": 14.84,
+      "max_deg": 55.0,
+      "isolated_%": 0.0,
+      "homophily_train_%": 91.1,
+      "train-test_shop_%": 22.6
+    },
+    {
+      "variant": "both_k10",
+      "edges": 81788.0,
+      "avg_deg": 17.39,
+      "max_deg": 60.0,
+      "isolated_%": 0.0,
+      "homophily_train_%": 91.1,
+      "train-test_shop_%": 19.3
+    },
+    {
+      "variant": "title_k20",
+      "edges": 136068.0,
+      "avg_deg": 28.93,
+      "max_deg": 122.0,
+      "isolated_%": 0.0,
+      "homophily_train_%": 86.8,
+      "train-test_shop_%": 23.2
+    },
+    {
+      "variant": "both_k20",
+      "edges": 148058.0,
+      "avg_deg": 31.48,
+      "max_deg": 123.0,
+      "isolated_%": 0.0,
+      "homophily_train_%": 87.1,
+      "train-test_shop_%": 21.3
+    }
+  ]
+}

@@ -8,3 +8,24 @@ scipy
 networkx
 matplotlib
 jupyter
+# Konstruksi graf (graph-construction.ipynb)
+numpy>=1.26
+pandas>=2.0
+matplotlib>=3.7
+networkx>=3.0
+scipy>=1.10        # dipakai networkx.spring_layout untuk visualisasi graf lengkap
+
+# Embedding judul (IndoBERT / MiniLM) dan pencarian tetangga
+torch>=2.2
+sentence-transformers>=2.7
+faiss-cpu>=1.8
+
+# Graf dan GNN
+torch-geometric>=2.5
+
+# Baseline teks dan visualisasi embedding (tahap eksperimen)
+scikit-learn>=1.4
+umap-learn>=0.5
+
+# Menjalankan notebook
+ipykernel>=6.0

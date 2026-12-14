@@ -1,0 +1,9 @@
+split,model,hp,train_f1,val_f1,test_f1,test_std,test_acc,best_epoch,gap_train_val
+random,mlp,default,99.96,97.11,96.54,0.29,96.52,112.4,2.85
+random,mlp,tuning,100.0,97.38,97.33,0.09,97.31,132.0,2.62
+random,sage,default,99.76,97.87,96.91,0.1,96.9,95.4,1.89
+random,sage,tuning,99.95,98.11,97.31,0.2,97.29,99.8,1.83
+shop,mlp,default,100.0,96.6,95.55,0.35,95.55,144.6,3.4
+shop,mlp,tuning,100.0,96.84,95.95,0.37,95.91,101.4,3.16
+shop,sage,default,99.47,97.47,96.77,0.28,96.75,81.8,2.0
+shop,sage,tuning,99.99,97.78,96.84,0.24,96.84,124.4,2.22
