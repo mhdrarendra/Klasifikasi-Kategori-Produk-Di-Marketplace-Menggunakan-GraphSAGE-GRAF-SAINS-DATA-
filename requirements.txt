@@ -1,0 +1,10 @@
+pandas
+numpy
+selenium
+torch
+transformers
+scikit-learn
+scipy
+networkx
+matplotlib
+jupyter

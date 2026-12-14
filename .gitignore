@@ -1,0 +1,17 @@
+# Tidak di-push
+ena.cypher
+figures/
+html/
+json_v2/
+raw_v2/
+
+# processed/: hanya CSV yang ikut, kecuali hasil ENA
+processed/*
+!processed/products_clean.csv
+!processed/edges_title_knn.csv
+!processed/edges_same_shop.csv
+
+# Lain-lain
+__pycache__/
+.ipynb_checkpoints/
+*.pyc
