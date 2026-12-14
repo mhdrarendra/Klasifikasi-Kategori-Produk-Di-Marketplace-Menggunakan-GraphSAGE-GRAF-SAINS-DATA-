@@ -117,7 +117,7 @@ Angka GraphSAGE default di tabel tuning (96,91) sedikit berbeda dari tabel perta
 
 ```
 crawl_tokped.py            1. crawler Tokopedia               -> csv_v2/
-preprocessing.ipynb           2. pembersihan + fitur node        -> processed/
+preprocessing.ipynb        2. pembersihan + fitur node        -> processed/
 edge.ipynb                 3. pembentukan edge                -> processed/edges_*.csv
 ena.ipynb                  4. Exploratory Network Analysis    -> figures/, processed/
 graph-construction.ipynb   5. konstruksi graf v1 + split      -> graph-v1/
