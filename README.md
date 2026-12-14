@@ -10,7 +10,7 @@ Proyek mata kuliah Graf Sains Data. Produk Tokopedia dimodelkan sebagai graf: ti
 
 Kategori: makanan-minuman, mainan-hobi, ibu-bayi, elektronik, kecantikan, olahraga, otomotif, handphone-tablet, komputer-laptop, kesehatan, dapur, rumah-tangga, fashion-wanita, fashion-pria, perawatan-hewan.
 
-## Graf v1 (`graph-construction.ipynb`)
+## Graf v1 (`03_graph-construction.ipynb`)
 
 Graf homogen produk–produk yang dipakai untuk training.
 
@@ -35,7 +35,7 @@ Varian edge untuk ablation (homofili dihitung hanya pada edge train–train di r
 
 Pada `both_k10` seluruh produk berada dalam satu komponen terhubung. Notebook ini juga memuat diagnostik ambang similarity, distribusi derajat, contoh lingkungan satu produk, dan visualisasi graf lengkap (force-directed layout).
 
-## Training (`training-graphsage.ipynb`)
+## Training (`04_training-graphsage.ipynb`)
 
 Arsitektur (sama untuk semua model, hanya jenis layer yang berbeda):
 
@@ -116,17 +116,18 @@ Angka GraphSAGE default di tabel tuning (96,91) sedikit berbeda dari tabel perta
 ## Struktur folder
 
 ```
-crawl_tokped.py            1. crawler Tokopedia               -> csv_v2/
-preprocessing.ipynb        2. pembersihan + fitur node        -> processed/
-edge.ipynb                 3. pembentukan edge                -> processed/edges_*.csv
-ena.ipynb                  4. Exploratory Network Analysis    -> figures/, processed/
-graph-construction.ipynb   5. konstruksi graf v1 + split      -> graph-v1/
-training-graphsage.ipynb   6. training, eksperimen, tuning    -> results-v1/
-csv_v2/                    data mentah hasil crawl, satu CSV per kategori
+# Kode (dijalankan berurutan dari root repo)
+crawl_tokped.py               0. crawler Tokopedia (opsional)       -> csv_v2/
+01_preprocessing.ipynb        1. pembersihan + fitur node           -> processed/
+02_ena.ipynb                  2. Exploratory Network Analysis       -> figures/
+03_graph-construction.ipynb   3. konstruksi graf v1 + split         -> graph-v1/
+04_training-graphsage.ipynb   4. training, eksperimen, tuning       -> results-v1/
+requirements.txt
+
+# Data dan hasil
+csv_v2/                       data mentah hasil crawl, satu CSV per kategori
 processed/
-  products_clean.csv         tabel node (node_id, judul, harga, toko, label, ...)
-  edges_title_knn.csv        src, dst, weight (cosine similarity)
-  edges_same_shop.csv        src, dst
+  products_clean.csv          tabel node (node_id, judul, harga, toko, label, ...)
 graph-v1/
   nodes.csv                  node_idx, product_id, judul, toko, label, split_random, split_shop
   edges.csv                  edge varian utama (src, dst, type, weight)
@@ -146,7 +147,7 @@ results-v1/
   *.png                      kurva latih dan grafik tuning
 ```
 
-Edge di `processed/` dan `graph-v1/edges.csv` disimpan sekali per pasangan (`src < dst`), padahal grafnya tak berarah. `graph-v1/edge_index.npz` dan `data_v1.pt` sudah dua arah dan siap dipakai PyTorch Geometric.
+Edge di `graph-v1/edges.csv` disimpan sekali per pasangan (`src < dst`), padahal grafnya tak berarah. `graph-v1/edge_index.npz` dan `data_v1.pt` sudah dua arah dan siap dipakai PyTorch Geometric.
 
 ## Cara menjalankan
 
@@ -156,12 +157,11 @@ pip install -r requirements.txt
 
 Jalankan berurutan dari folder root repo:
 
-1. **`python crawl_tokped.py`** (opsional): hanya perlu kalau ingin mengambil data baru. Hasilnya sudah tersedia di `csv_v2/`. Tambahkan `--show` kalau mode headless diblokir.
-2. **`preprocessing.ipynb`**: membaca `csv_v2/*.csv`, lalu membuat `products_clean.csv`, `title_emb.npy`, `price_feat.npy`, `x_node.npy`, `y.npy`, dan `meta.json`. File `.npy` di `processed/` tidak ikut di repo karena ukurannya besar (sekitar 29 MB per file). Proses embedding IndoBERT lebih cepat dengan GPU.
-3. **`edge.ipynb`**: membuat `edges_title_knn.csv` dan `edges_same_shop.csv`. Kedua file ini sudah ada di repo.
-4. **`ena.ipynb`**: statistik graf, distribusi derajat, homophily, analisis toko, centrality, dan deteksi komunitas Louvain. Gambar disimpan ke `figures/`.
-5. **`graph-construction.ipynb`**: membaca `products_clean.csv`, menghitung ulang embedding IndoBERT (atau memakai cache `graph-v1/emb_indobert.npz`), membangun semua varian edge dan split, lalu menyimpan hasilnya ke `graph-v1/`. Notebook ini membaca `DATA_PATH = Path("products_clean.csv")` dari folder kerja, jadi ubah menjadi `Path("processed/products_clean.csv")` atau salin file tersebut ke root sebelum menjalankan. Pilihan embedding lain: `EMBED_BACKEND = "minilm"`, atau `"tfidf"` untuk uji cepat tanpa GPU. Visualisasi graf lengkap butuh ±3 menit saat pertama kali.
-6. **`training-graphsage.ipynb`**: membaca `graph-v1/` dan menyimpan hasil ke `results-v1/`. Set `RUN_EXPERIMENTS = False` untuk menjalankan run utama saja. Seluruh eksperimen bagian 7 dan tuning bagian 9 butuh sekitar 1–1,5 jam di GPU jika `experiments.csv` dan `tuning.csv` dihapus.
+0. **`python crawl_tokped.py`** (opsional): hanya perlu kalau ingin mengambil data baru. Hasilnya sudah tersedia di `csv_v2/`. Tambahkan `--show` kalau mode headless diblokir.
+1. **`01_preprocessing.ipynb`**: membaca `csv_v2/*.csv`, lalu membuat `products_clean.csv`, `title_emb.npy`, `price_feat.npy`, `x_node.npy`, `y.npy`, dan `meta.json`. File `.npy` di `processed/` tidak ikut di repo karena ukurannya besar (sekitar 29 MB per file). Proses embedding IndoBERT lebih cepat dengan GPU.
+2. **`02_ena.ipynb`**: statistik graf, distribusi derajat, homophily, analisis toko, centrality, dan deteksi komunitas Louvain. Gambar disimpan ke `figures/`. Notebook ini membaca `processed/y.npy`, `processed/title_emb.npy`, `processed/edges_title_knn.csv`, dan `processed/edges_same_shop.csv`, yang tidak ikut di repo. Kedua CSV edge dibuat oleh `edge.ipynb`, yang sudah dihapus tetapi masih tersedia di riwayat git (commit `030b56a`).
+3. **`03_graph-construction.ipynb`**: membaca `products_clean.csv`, menghitung ulang embedding IndoBERT (atau memakai cache `graph-v1/emb_indobert.npz`), membangun semua varian edge dan split, lalu menyimpan hasilnya ke `graph-v1/`. Notebook ini membaca `DATA_PATH = Path("products_clean.csv")` dari folder kerja, jadi ubah menjadi `Path("processed/products_clean.csv")` atau salin file tersebut ke root sebelum menjalankan. Pilihan embedding lain: `EMBED_BACKEND = "minilm"`, atau `"tfidf"` untuk uji cepat tanpa GPU. Visualisasi graf lengkap butuh ±3 menit saat pertama kali.
+4. **`04_training-graphsage.ipynb`**: membaca `graph-v1/` dan menyimpan hasil ke `results-v1/`. Set `RUN_EXPERIMENTS = False` untuk menjalankan run utama saja. Seluruh eksperimen bagian 7 dan tuning bagian 9 butuh sekitar 1–1,5 jam di GPU jika `experiments.csv` dan `tuning.csv` dihapus.
 
 Memuat graf v1 di notebook lain:
 
@@ -184,6 +184,6 @@ def make_data(variant, split_col="split_random"):  # atau "split_shop"
 
 - Tanpa login, Tokopedia hanya memberikan halaman pertama hasil pencarian (60 produk per kata kunci). Karena itu, crawler memakai banyak kata kunci untuk setiap kategori.
 - Dari 1.503 toko yang punya lebih dari satu produk, 89,6% hanya menjual satu kategori, sehingga model bisa "menghafal toko". Karena itu evaluasi juga memakai shop-disjoint split; pada split ini edge `same_shop` tidak pernah menghubungkan train dan test.
-- Fitur di `processed/` (dari `preprocessing.ipynb`, 769 dimensi: embedding + harga) berbeda dari fitur graf v1 (770 dimensi: embedding + log harga + rating). Training memakai fitur graf v1.
+- Fitur di `processed/` (dari `01_preprocessing.ipynb`, 769 dimensi: embedding + harga) berbeda dari fitur graf v1 (770 dimensi: embedding + log harga + rating). Training memakai fitur graf v1.
 - Hasil bagian 7 (ablation dan efisiensi label) masih memakai hyperparameter default, belum konfigurasi hasil tuning.
 - Data dikumpulkan hanya untuk keperluan tugas kuliah.

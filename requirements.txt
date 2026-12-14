@@ -1,14 +1,7 @@
-pandas
-numpy
+# Crawling (crawl_tokped.py)
 selenium
-torch
-transformers
-scikit-learn
-scipy
-networkx
-matplotlib
-jupyter
-# Konstruksi graf (graph-construction.ipynb)
+
+# Data dan visualisasi
 numpy>=1.26
 pandas>=2.0
 matplotlib>=3.7
@@ -17,6 +10,7 @@ scipy>=1.10        # dipakai networkx.spring_layout untuk visualisasi graf lengk
 
 # Embedding judul (IndoBERT / MiniLM) dan pencarian tetangga
 torch>=2.2
+transformers
 sentence-transformers>=2.7
 faiss-cpu>=1.8
 
@@ -28,4 +22,5 @@ scikit-learn>=1.4
 umap-learn>=0.5
 
 # Menjalankan notebook
+jupyter
 ipykernel>=6.0
