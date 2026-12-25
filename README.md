@@ -15,7 +15,7 @@ Kategori: makanan-minuman, mainan-hobi, ibu-bayi, elektronik, kecantikan, olahra
 Graf homogen produk–produk yang dipakai untuk training.
 
 - **Fitur node (770 dimensi):** embedding judul IndoBERT (`indobenchmark/indobert-base-p1`, mean pooling, 768) ‖ `log_price` ‖ `rating`. Setiap kolom di-z-score supaya dua fitur numerik tidak mendominasi dimensi embedding.
-- **Edge `title_knn`:** k tetangga terdekat menurut cosine similarity embedding judul, tanpa ambang (`SIM_THRESHOLD = None`), tak berarah. Pencarian memakai FAISS bila terpasang.
+- **Edge `similar_title`:** k tetangga terdekat menurut cosine similarity embedding judul, tanpa ambang (`SIM_THRESHOLD = None`), tak berarah. Pencarian memakai FAISS bila terpasang.
 - **Edge `same_shop`:** setiap produk dihubungkan ke maksimal 10 produk acak dari toko yang sama (sampling, bukan klik penuh; seed 42).
 - **Split 60/20/20:**
   - `random`: stratified per kelas (5.643 / 1.881 / 1.882).
